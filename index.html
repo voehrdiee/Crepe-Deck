@@ -1,68 +1,127 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crêpe Deck</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Inter:wght@400;500&display=swap">
+<title>Crêpe Deck – Crêpes & Hot Chocolate in der Cassons-Gondel</title>
+<meta name="description" content="Crêpes & Hot Chocolate aus der alten Cassons-Gondel beim Berghaus Nagens, Flims Laax. Eröffnung Samstag, 19. Dezember 2026.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:title" content="Crêpe Deck">
+<meta property="og:description" content="Crêpes & Hot Chocolate aus der alten Cassons-Gondel · Berghaus Nagens, Flims Laax">
+<meta property="og:image" content="https://crepedeck.ch/logo-crepedeck.png">
+<meta name="theme-color" content="#00223B">
 <style>
-:root{--red:#AE3426;--red-dark:#8A271C;--paper:#FBF7F4;--ink:#241512;--muted:#6B5A55;--line:#E7DDD7;--on-red:#FFF;
---display:'Poppins',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1C1412;--ink:#F3E9E4;--muted:#BBA9A2;--line:#3A2C28;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#1C1412;--ink:#F3E9E4;--muted:#BBA9A2;--line:#3A2C28;color-scheme:dark}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
-.w{max-width:720px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-header{background:var(--red);color:var(--on-red)}
-header .w{padding-block:48px 56px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,7vw,46px);line-height:1.12;margin:0;text-wrap:balance}
-.sub{margin:0;font-size:18px;opacity:.92}
-.btn{display:inline-block;background:var(--on-red);color:var(--red-dark);font-family:var(--display);font-weight:700;font-size:16px;padding:13px 22px;border-radius:999px;text-decoration:none}
-.btn:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-section{padding-block:44px;border-bottom:1px solid var(--line)}
-h2{font-family:var(--display);font-weight:700;font-size:24px;margin:0 0 12px}
-p{margin:0 0 12px;max-width:60ch}
-.en{color:var(--muted)}
-header .en{color:var(--on-red)}
-.logo{width:112px;height:112px;border-radius:50%;display:block}
-.hero-photo{display:block;width:100%;height:auto;max-height:70vh;object-fit:cover}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.pair img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:6px}
-@media (max-width:480px){.pair{grid-template-columns:1fr}}
-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0}
-dt{color:var(--muted)}dd{margin:0}
-a{color:var(--red)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) a:not(.btn){color:#F08A7B}}
-:root[data-theme="dark"] a:not(.btn){color:#F08A7B}
-footer{padding-block:28px;color:var(--muted);font-size:14px}
+  :root{
+    --navy:#00223B; --navy-2:#0A2E4A; --white:#FFFFFF;
+    --crepe:#FEC66F; --red:#E8202A; --muted:rgba(255,255,255,.72);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--navy); color:var(--white);
+    font-family:"Avenir Next","Montserrat","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--crepe)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+
+  header{text-align:center;padding:36px 0 8px}
+  header img.logo{width:min(420px,82vw);height:auto;display:block;margin:0 auto}
+  header p,.best{max-width:none;margin-left:auto;margin-right:auto}
+  .claim{font-size:clamp(1.25rem,3.4vw,1.75rem);font-weight:700;margin:6px 0 4px;letter-spacing:-.01em}
+  .slogan{color:var(--crepe);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;margin:0}
+
+  .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 30px;padding:0;list-style:none}
+  .facts li{border:1.5px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 16px;font-size:.95rem}
+  .facts li strong{color:var(--crepe)}
+
+  .hero{border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .hero img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+
+  .best{text-align:center;margin:46px 0 10px;font-size:clamp(1.3rem,4vw,2rem);font-weight:700;line-height:1.25}
+  .best small{display:block;font-size:.55em;font-weight:500;color:var(--muted);letter-spacing:.08em;text-transform:lowercase;margin-bottom:2px}
+  .best span{color:var(--crepe)}
+
+  section{padding:34px 0;border-top:1px solid rgba(255,255,255,.12)}
+  h2{font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--crepe);margin:0 0 14px}
+  p{margin:0 0 12px;max-width:62ch}
+  .en{color:var(--muted);font-style:italic}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  .duo img{width:100%;display:block;border-radius:14px;aspect-ratio:4/3;object-fit:cover}
+
+  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--navy-2);border-radius:14px;padding:18px}
+  .card .k{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .card .v{font-weight:600}
+  .card .v small{display:block;font-weight:400;color:var(--muted);margin-top:4px;font-size:.88rem}
+
+  .buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px}
+  .btn.primary{background:var(--crepe);color:var(--navy)}
+  .btn.ghost{border:1.5px solid var(--white);color:var(--white)}
+  .btn:hover{filter:brightness(1.08)}
+
+  footer{padding:28px 0 40px;color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid rgba(255,255,255,.12)}
+  footer .dot{color:var(--red)}
+
+  @media (max-width:720px){
+    .duo,.info{grid-template-columns:1fr}
+    header{padding-top:22px}
+  }
 </style>
 </head>
 <body>
-<header><div class="w">
-<img class="logo" src="logo.png" alt="Crêpe Deck Logo" width="112" height="112">
-<h1>Crêpes &amp; Hot Chocolate aus der alten Cassons-Gondel</h1>
-<p class="sub">Berghaus Nagens · Flims Laax · Eröffnung im Dezember 2026</p>
-<p class="sub en">Crêpes &amp; hot chocolate in the old Cassons gondola. Opening December 2026.</p>
-<a class="btn" href="https://www.instagram.com/crepedeck" rel="noopener">Folge uns auf Instagram</a>
-</div></header>
-<img class="hero-photo" src="gondel-weit.jpg" alt="Die rote Cassons-Gondel beim Berghaus Nagens in der Herbstsonne" width="1400" height="1050">
-<main class="w">
-<section>
-<h2>Die Gondel</h2>
-<p>Die alte Cassons-Gondel bekommt 70 Jahre nach ihrer ersten Fahrt ein zweites Leben: Wir bauen sie zu einem kleinen Stand für Crêpes und heisse Schokolade um, mitten am Berg.</p>
-<p class="en">Seventy years after its first ride, the old Cassons gondola gets a second life as a small stand for crêpes and hot chocolate, right on the mountain.</p>
-<div class="pair"><img src="gondel-berge.jpg" alt="Die Gondel vor dem Bergpanorama" loading="lazy"><img src="gondel-detail.jpg" alt="Detail der Gondel mit Flims-Laax-Falera-Schild" loading="lazy"></div>
-</section>
-<section>
-<h2>Wo</h2>
-<dl><dt>Ort</dt><dd>Berghaus Nagens, Laax (Flims Laax)</dd>
-<dt>Eröffnung</dt><dd>Dezember 2026, genaues Datum folgt</dd></dl>
-</section>
-<section>
-<h2>Kontakt</h2>
-<p>Fragen, Ideen oder Anfragen? Schreib uns:</p>
-<p><a href="mailto:ferdi@crepedeck.ch">ferdi@crepedeck.ch</a></p>
-</section>
-</main>
-<footer><div class="w">Crêpe Deck GmbH i.G. · Flims · ferdi@crepedeck.ch</div></footer>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="logo-crepedeck.png" alt="Crêpe Deck Logo">
+    <p class="claim">Crêpes &amp; Hot Chocolate aus der alten Cassons-Gondel</p>
+    <p class="slogan">Yes to everything.</p>
+  </header>
+
+  <ul class="facts">
+    <li>Eröffnung <strong>Sa, 19.12.2026</strong></li>
+    <li>Berghaus Nagens · Flims Laax</li>
+    <li>10–16 Uhr</li>
+  </ul>
+
+  <div class="hero">
+    <img src="gondel-weit.jpg" alt="Die rote Cassons-Gondel beim Berghaus Nagens">
+  </div>
+
+  <p class="best"><small>probably</small>the best <span>hot chocolate</span> on the mountain</p>
+
+  <section>
+    <h2>Die Gondel</h2>
+    <p>Die rote Gondel fuhr jahrzehntelang am Cassons. Jetzt steht sie auf der Terrasse beim Berghaus Nagens, und aus ihr gibt es frische Crêpes, richtig gute heisse Schokolade und Musik dazu.</p>
+    <p class="en">The red gondola spent decades on the Cassons line. Now it stands on the terrace at Berghaus Nagens, serving fresh crêpes, proper hot chocolate and good music.</p>
+    <div class="duo">
+      <img src="gondel-berge.jpg" alt="Die Gondel vor dem Bergpanorama">
+      <img src="gondel-detail.jpg" alt="Detail der Gondel mit Flims-Laax-Falera-Schild">
+    </div>
+  </section>
+
+  <section>
+    <h2>Wo &amp; Wann</h2>
+    <div class="info">
+      <div class="card"><div class="k">Ort</div><div class="v">Berghaus Nagens<small>Skigebiet Flims Laax Falera</small></div></div>
+      <div class="card"><div class="k">Eröffnung</div><div class="v">Samstag, 19. Dezember 2026</div></div>
+      <div class="card"><div class="k">Öffnungszeiten</div><div class="v">10–16 Uhr<small>Bei schlechtem Wetter geschlossen – aktuelle Infos auf Instagram.</small></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Kontakt</h2>
+    <p>Fragen, Ideen oder Anfragen für Events? Schreib uns.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://instagram.com/crepedeck">Instagram @crepedeck</a>
+      <a class="btn ghost" href="mailto:hello@crepedeck.ch">hello@crepedeck.ch</a>
+    </div>
+  </section>
+
+</div>
+<footer>Crêpe Deck GmbH <span class="dot">●</span> Laax</footer>
 </body>
 </html>

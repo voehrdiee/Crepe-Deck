@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crêpe Deck | Fresh Crêpes & Melted Hot Chocolate beim Berghaus Nagens</title>
+<meta name="description" content="Fresh Crêpes & Melted Hot Chocolate auf der Terrasse beim Berghaus Nagens, Flims Laax. Eröffnung Samstag, 19. Dezember 2026.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:title" content="Crêpe Deck">
+<meta property="og:description" content="Fresh Crêpes & Melted Hot Chocolate auf der Terrasse beim Berghaus Nagens, Flims Laax">
+<meta property="og:image" content="https://crepedeck.ch/logo-crepedeck.png">
+<meta name="theme-color" content="#00223B">
+<style>
+  :root{
+    --navy:#00223B; --navy-2:#0A2E4A; --white:#FFFFFF;
+    --crepe:#FEC66F; --red:#E8202A; --muted:rgba(255,255,255,.72);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--navy); color:var(--white);
+    font-family:"Avenir Next","Montserrat","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--crepe)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+
+  header{text-align:center;padding:36px 0 8px}
+  header img.logo{width:min(420px,82vw);height:auto;display:block;margin:0 auto}
+  header p,.best{max-width:none;margin-left:auto;margin-right:auto}
+  .claim{font-size:clamp(1.25rem,3.4vw,1.75rem);font-weight:700;margin:6px 0 4px;letter-spacing:-.01em}
+  .slogan{color:var(--crepe);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;margin:0}
+
+  .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 30px;padding:0;list-style:none}
+  .facts li{border:1.5px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 16px;font-size:.95rem}
+  .facts li strong{color:var(--crepe)}
+
+  .hero{border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .hero img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;object-position:center bottom}
+
+  .best{text-align:center;margin:46px 0 10px;font-size:clamp(1.3rem,4vw,2rem);font-weight:700;line-height:1.25}
+  .best small{display:block;font-size:.55em;font-weight:500;color:var(--muted);letter-spacing:.08em;text-transform:lowercase;font-style:italic;margin-bottom:2px}
+  .best span{color:var(--crepe)}
+
+  section{padding:34px 0;border-top:1px solid rgba(255,255,255,.12)}
+  h2{font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--crepe);margin:0 0 14px}
+  p{margin:0 0 12px;max-width:62ch}
+  html[lang="de"] .en, html[lang="en"] .de{display:none !important}
+  .lang{position:absolute;top:16px;right:16px;display:flex;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;z-index:5}
+  .lang button{background:none;border:0;color:var(--white);font:inherit;font-weight:700;font-size:.8rem;letter-spacing:.08em;padding:7px 12px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--crepe);color:var(--navy)}
+
+  .gallery{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:22px}
+  .gallery img{width:100%;height:100%;display:block;border-radius:14px;object-fit:cover}
+  .gallery .wide{aspect-ratio:4/3}
+  .gallery .tall{grid-column:2;grid-row:1 / span 2}
+
+  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--navy-2);border-radius:14px;padding:18px}
+  .card .k{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .card .v{font-weight:600}
+  .card .v small{display:block;font-weight:400;color:var(--muted);margin-top:4px;font-size:.88rem}
+
+  .buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px}
+  .btn.primary{background:var(--crepe);color:var(--navy)}
+  .btn.ghost{border:1.5px solid var(--white);color:var(--white)}
+  .btn:hover{filter:brightness(1.08)}
+
+  .cam{position:relative;border-radius:14px;overflow:hidden;background:var(--navy-2);aspect-ratio:16/9}
+  .cam iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  @media (max-width:720px){.cam{aspect-ratio:4/3}}
+  footer{padding:28px 0 40px;color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid rgba(255,255,255,.12)}
+  footer .dot{color:var(--red)}
+
+  @media (max-width:720px){
+    .info,.gallery{grid-template-columns:1fr}
+    .gallery .tall{grid-column:auto;grid-row:auto;aspect-ratio:3/4;object-position:center 40%}
+    header{padding-top:56px}
+  }
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Sprache / Language">
+  <button type="button" data-set="de" aria-pressed="true">DE</button>
+  <button type="button" data-set="en" aria-pressed="false">EN</button>
+</div>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="logo-crepedeck.png" alt="Crêpe Deck Logo">
+    <p class="claim">Fresh Crêpes &amp; Melted Hot Chocolate<br><span class="de">auf der Terrasse beim Berghaus Nagens</span><span class="en">on the terrace at Berghaus Nagens</span></p>
+    <p class="slogan">Yes to everything.</p>
+  </header>
+
+  <ul class="facts">
+    <li><span class="de">Eröffnung <strong>Sa, 19.12.2026</strong></span><span class="en">Opening <strong>Sat, 19 Dec 2026</strong></span></li>
+    <li>Berghaus Nagens · Flims Laax</li>
+    <li><span class="de">10 bis 16 Uhr</span><span class="en">10 am to 4 pm</span></li>
+  </ul>
+
+  <div class="hero">
+    <img src="gondel-hero.jpg" alt="Die rote Cassons-Gondel von Crêpe Deck beim Berghaus Nagens">
+  </div>
+
+  <p class="best"><small>probably</small>the best <span>hot chocolate</span> on the mountain</p>
+
+  <section>
+    <h2><span class="de">Die Gondel</span><span class="en">The Gondola</span></h2>
+    <div class="de">
+      <p>Die rote Gondel fuhr jahrzehntelang am Cassons. Jetzt steht sie auf der Terrasse beim Berghaus Nagens und macht daraus einen neuen Ort am Berg, an dem man gerne bleibt: mit frischen Crêpes, guter Musik und Menschen, für die Genuss zu einem perfekten Tag am Berg dazugehört.</p>
+      <p>Unsere heisse Schokolade machen wir aus echter Premium-Schokolade der Schweizer Schokoladenmanufaktur Felchlin aus Schwyz, geschmolzen statt angerührt. Pulver gibt's bei uns nur im Tiefschnee.</p>
+    </div>
+    <div class="en">
+      <p>The red gondola spent decades on the Cassons line. Now it stands on the terrace at Berghaus Nagens, bringing a new place to life on the mountain where people like to stay: fresh crêpes, good music and people who believe a perfect day on the mountain needs a little indulgence.</p>
+      <p>Our hot chocolate is made from real premium chocolate by Felchlin, the Swiss chocolate manufactory in Schwyz. Melted, never mixed. Powder is for freeriding.</p>
+    </div>
+    <div class="gallery">
+      <img class="wide" src="gondel-hot-chocolate.jpg" alt="The best hot chocolate on the mountain: Crêpe Deck Gondel mit Bergpanorama">
+      <img class="tall" src="gondel-oeffnungszeiten.jpg" alt="Öffnungszeiten an der Gondel / Opening hours on the gondola: 10 am to 4 pm, most days">
+      <img class="wide" src="gondel-weit.jpg" alt="Die Gondel beim Berghaus Nagens von weitem / The gondola at Berghaus Nagens from afar">
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="de">Wo &amp; Wann</span><span class="en">Where &amp; When</span></h2>
+    <div class="info">
+      <div class="card"><div class="k"><span class="de">Ort</span><span class="en">Location</span></div><div class="v">Berghaus Nagens<small><span class="de">Skigebiet Flims Laax Falera</span><span class="en">Flims Laax Falera ski area</span></small></div></div>
+      <div class="card"><div class="k"><span class="de">Eröffnung</span><span class="en">Opening</span></div><div class="v"><span class="de">Samstag, 19. Dezember 2026</span><span class="en">Saturday, 19 December 2026</span></div></div>
+      <div class="card"><div class="k"><span class="de">Öffnungszeiten</span><span class="en">Opening hours</span></div><div class="v"><span class="de">10 bis 16 Uhr</span><span class="en">10 am to 4 pm</span><small><span class="de">Bei schlechtem Wetter geschlossen. Aktuelle Infos auf Instagram.</span><span class="en">Closed in bad weather. Updates on Instagram.</span></small></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="de">Live vom Berg</span><span class="en">Live from the mountain</span></h2>
+    <p class="de">Wie ist das Wetter gerade bei uns oben? Hier siehst du live die 360°-Webcam beim Berghaus Nagens.</p>
+    <p class="en">How's the weather up here right now? Check the live 360° webcam at Berghaus Nagens.</p>
+    <div class="cam">
+      <iframe src="https://laax.roundshot.com/berghaus-nagens/#/" title="Live-Webcam Berghaus Nagens (LAAX)" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <div class="buttons" style="margin-top:14px">
+      <a class="btn ghost" href="https://laax.roundshot.com/berghaus-nagens/#/" target="_blank" rel="noopener"><span class="de">Webcam im Vollbild öffnen</span><span class="en">Open webcam full screen</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="de">Kontakt</span><span class="en">Contact</span></h2>
+    <p class="de">Fragen, Ideen oder Anfragen für Events? Schreib uns.</p>
+    <p class="en">Questions, ideas or event requests? Get in touch.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://instagram.com/crepedeck">Instagram @crepedeck</a>
+      <a class="btn ghost" href="mailto:hello@crepedeck.ch">hello@crepedeck.ch</a>
+    </div>
+  </section>
+
+</div>
+<footer>Crêpe Deck GmbH <span class="dot">●</span> Laax</footer>
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('.lang button');
+  function set(l){
+    root.lang=l;
+    btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.set===l ? 'true':'false');});
+    try{localStorage.setItem('cd-lang',l);}catch(e){}
+  }
+  var saved=null; try{saved=localStorage.getItem('cd-lang');}catch(e){}
+  var nav=(navigator.language||'de').toLowerCase();
+  set(saved || (nav.indexOf('de')===0 ? 'de' : 'en'));
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set);});});
+})();
+</script>
+</body>
+</html>

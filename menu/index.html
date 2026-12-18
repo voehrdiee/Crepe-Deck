@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menü | Crêpe Deck – Berghaus Nagens, Flims Laax</title>
+<meta name="description" content="Das Menü von Crêpe Deck beim Berghaus Nagens: frische Crêpes süss und salzig, heisse Schokolade aus echter Schweizer Premium-Couverture, Kaffee, kalte Getränke und Bier.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../favicon.png">
+<meta property="og:title" content="Menü – Crêpe Deck">
+<meta property="og:description" content="Frische Crêpes und geschmolzene heisse Schokolade auf der Terrasse beim Berghaus Nagens, Flims Laax.">
+<meta property="og:image" content="https://crepedeck.ch/logo-crepedeck.png">
+<meta name="theme-color" content="#00223B">
+<link rel="canonical" href="https://crepedeck.ch/menu/">
+<style>
+  :root{
+    --navy:#00223B; --navy-2:#0A2E4A; --white:#FFFFFF;
+    --crepe:#FEC66F; --red:#E8202A; --muted:rgba(255,255,255,.72);
+    --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--navy); color:var(--white);
+    font-family:"Avenir Next","Montserrat","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+    line-height:1.5; -webkit-font-smoothing:antialiased;
+    font-size:17px;
+  }
+  a{color:var(--crepe)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  /* ---------- top bar ---------- */
+  .top{position:sticky;top:0;z-index:20;background:rgba(0,34,59,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+  .top img{height:34px;width:auto;display:block}
+  .top .t{font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;color:var(--crepe)}
+  .lang{margin-left:auto;display:flex;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+  .lang button{background:none;border:0;color:var(--white);font:inherit;font-weight:700;font-size:.75rem;letter-spacing:.08em;padding:6px 11px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--crepe);color:var(--navy)}
+
+  /* ---------- quick nav ---------- */
+  .nav{position:sticky;top:55px;z-index:15;background:var(--navy);border-bottom:1px solid var(--line)}
+  .nav .scroller{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav .scroller::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;text-decoration:none;color:var(--white);border:1.5px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:.84rem;font-weight:600;white-space:nowrap}
+  .nav a:active{background:var(--crepe);color:var(--navy)}
+
+  /* ---------- headings ---------- */
+  h1{font-size:clamp(1.6rem,6vw,2.2rem);margin:26px 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 4px}
+  section{padding:30px 0 6px;border-top:1px solid var(--line);scroll-margin-top:106px}
+  section:first-of-type{border-top:0}
+  h2{margin:0 0 2px;font-size:clamp(1.35rem,5.2vw,1.7rem);font-weight:800;letter-spacing:.01em;text-transform:uppercase}
+  h2 .dot{color:var(--red)}
+  .kicker{color:var(--crepe);font-size:.72rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;margin:0 0 16px}
+
+  /* ---------- items ---------- */
+  .items{display:grid;gap:0}
+  .item{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .item:last-child{border-bottom:0}
+  .row{display:flex;align-items:baseline;gap:12px}
+  .name{font-weight:700;font-size:1.06rem;line-height:1.3}
+  .dots{flex:1 1 auto;border-bottom:1px dotted rgba(255,255,255,.22);transform:translateY(-4px);min-width:14px}
+  .price{flex:0 0 auto;color:var(--crepe);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .desc{color:var(--muted);font-size:.94rem;margin-top:3px}
+  .desc .en{font-style:italic}
+  .tag{display:inline-block;margin-left:7px;vertical-align:1px;background:rgba(254,198,111,.16);color:var(--crepe);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:999px}
+
+  /* two columns on wide screens */
+  @media (min-width:820px){
+    .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-items:start}
+  }
+
+  .note{background:var(--navy-2);border-radius:14px;padding:16px 18px;margin:18px 0 0}
+  .note p{margin:0 0 8px}
+  .note p:last-child{margin-bottom:0}
+  .note .rm{color:var(--crepe);font-size:.92rem}
+  .note .small{color:var(--muted);font-size:.9rem}
+  .note .small .en{font-style:italic}
+
+  .buttons{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;font-size:.95rem}
+  .btn.primary{background:var(--crepe);color:var(--navy)}
+  .btn.ghost{border:1.5px solid var(--white);color:var(--white)}
+
+  footer{padding:26px 0 40px;color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid var(--line);margin-top:26px}
+  footer .dot{color:var(--red)}
+  html[lang="de"] .en, html[lang="en"] .de{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <img src="../logo-crepedeck.png" alt="Crêpe Deck">
+    <span class="t"><span class="de">Menü</span><span class="en">Menu</span></span>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de" aria-pressed="true">DE</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Menü">
+  <div class="scroller">
+    <a href="#suess"><span class="de">Crêpes süss</span><span class="en">Sweet crêpes</span></a>
+    <a href="#salzig"><span class="de">Crêpes salzig</span><span class="en">Savoury crêpes</span></a>
+    <a href="#extras">Extras</a>
+    <a href="#schokolade"><span class="de">Heisse Schokolade</span><span class="en">Hot chocolate</span></a>
+    <a href="#kaffee"><span class="de">Kaffee</span><span class="en">Coffee</span></a>
+    <a href="#schuss"><span class="de">Mit Schuss</span><span class="en">With a shot</span></a>
+    <a href="#kalt"><span class="de">Kalte Getränke</span><span class="en">Cold drinks</span></a>
+    <a href="#bier"><span class="de">Bier</span><span class="en">Beer</span></a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <h1><span class="de">Unser Menü</span><span class="en">Our menu</span></h1>
+  <p class="sub"><span class="de">Frische Crêpes und geschmolzene heisse Schokolade. Terrasse beim Berghaus Nagens, Flims Laax.</span><span class="en">Fresh crêpes and melted hot chocolate. Terrace at Berghaus Nagens, Flims Laax.</span></p>
+
+  <!-- ================= SWEET ================= -->
+  <section id="suess">
+    <h2>Dultsch<span class="dot">.</span></h2>
+    <p class="kicker"><span class="de">Süss / Sweet</span><span class="en">Sweet / Süss</span></p>
+    <div class="items">
+
+      <div class="item">
+        <div class="row"><span class="name">citrona</span><span class="dots"></span><span class="price">CHF 9.00</span></div>
+        <div class="desc"><span class="de">Butter, Zitrone &amp; Zucker</span><span class="en">Butter, lemon &amp; sugar</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">canella</span><span class="dots"></span><span class="price">CHF 9.00</span></div>
+        <div class="desc"><span class="de">Zimt &amp; brauner Zucker</span><span class="en">Cinnamon &amp; brown sugar</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">latg condensà</span><span class="dots"></span><span class="price">CHF 12.00</span></div>
+        <div class="desc"><span class="de">Kondensmilch</span><span class="en">Condensed milk</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">tschugalata</span><span class="dots"></span><span class="price">CHF 12.00</span></div>
+        <div class="desc"><span class="de">Crêpe mit geschmolzener Schokolade</span><span class="en">Crêpe with melted chocolate</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">caramella</span><span class="dots"></span><span class="price">CHF 14.00</span></div>
+        <div class="desc"><span class="de">Gesalzenes Karamell</span><span class="en">Salted caramel</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">banana cun tschugalata</span><span class="dots"></span><span class="price">CHF 16.00</span></div>
+        <div class="desc"><span class="de">Banane &amp; Schokolade</span><span class="en">Banana &amp; chocolate</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">puaunas cun tschugalata</span><span class="dots"></span><span class="price">CHF 16.00</span></div>
+        <div class="desc"><span class="de">Himbeeren &amp; weisse Schokolade</span><span class="en">Raspberry &amp; white chocolate</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">meila &amp; canella</span><span class="dots"></span><span class="price">CHF 16.00</span></div>
+        <div class="desc"><span class="de">Apfelmus, Zimt &amp; Vanillesauce</span><span class="en">Apple purée, cinnamon &amp; vanilla sauce</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">bali</span><span class="dots"></span><span class="price">CHF 18.00</span></div>
+        <div class="desc"><span class="de">Banane, weisse Schokolade, Kondensmilch &amp; Kokosraspeln</span><span class="en">Banana, white chocolate, condensed milk &amp; coconut</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SAVOURY ================= -->
+  <section id="salzig">
+    <h2>Ensalau<span class="dot">.</span></h2>
+    <p class="kicker"><span class="de">Salzig / Savoury</span><span class="en">Savoury / Salzig</span></p>
+    <div class="items">
+
+      <div class="item">
+        <div class="row"><span class="name">il Grischun</span><span class="dots"></span><span class="price">CHF 14.00</span></div>
+        <div class="desc"><span class="de">Schinken &amp; Käse</span><span class="en">Ham &amp; cheese</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">prau d’alp</span><span class="dots"></span><span class="price">CHF 16.00</span></div>
+        <div class="desc"><span class="de">Honig, Ziegenkäse &amp; Spinat</span><span class="en">Honey, goat’s cheese &amp; spinach</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">il Flum</span><span class="dots"></span><span class="price">CHF 22.00</span></div>
+        <div class="desc"><span class="de">Lachs, Crème fraîche &amp; Spinat</span><span class="en">Salmon, crème fraîche &amp; spinach</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= EXTRAS ================= -->
+  <section id="extras">
+    <h2><span class="de">Süsse Extras</span><span class="en">Sweet Extras</span><span class="dot">.</span></h2>
+    <p class="kicker"><span class="de">Sweet Extras</span><span class="en">Süsse Extras</span></p>
+    <div class="items cols">
+
+      <div class="item">
+        <div class="row"><span class="name"><span class="de">Rahm</span><span class="en">Cream</span></span><span class="dots"></span><span class="price">+2.00</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name"><span class="de">Streusel</span><span class="en">Sprinkles</span></span><span class="dots"></span><span class="price">+1.00</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">Smarties</span><span class="dots"></span><span class="price">+1.00</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name"><span class="de">Extra Schokolade</span><span class="en">Extra chocolate</span></span><span class="dots"></span><span class="price">+3.00</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CHOCOLATE INFO ================= -->
+  <section id="schokolade">
+    <h2><span class="de">Schokolade</span><span class="en">Chocolate</span><span class="dot">.</span></h2>
+    <p class="kicker"><span class="de">Milch oder Weiss / Milk or white chocolate</span><span class="en">Milk or white chocolate</span></p>
+    <div class="note">
+      <p class="rm"><strong>Felchlin-Couverture Grand Cru</strong></p>
+      <p class="small"><span class="de">Schweizer Schokolade, hergestellt in Ibach-Schwyz.</span><span class="en">Swiss-made chocolate from Ibach-Schwyz.</span></p>
+      <p><strong>Maracaibo Criolait 38%</strong></p>
+      <p class="small"><span class="de">Milch-Couverture · Edelkakao aus Venezuela, Vanille aus Madagaskar</span><span class="en">Milk couverture · fine cocoa from Venezuela, Madagascar vanilla</span></p>
+      <p><strong>Opus Blanc 35%</strong></p>
+      <p class="small"><span class="de">Weisse Couverture · Schweizer Bergmilch</span><span class="en">White couverture · Swiss mountain milk</span></p>
+    </div>
+  </section>
+
+  <!-- ================= HOT CHOCOLATE ================= -->
+  <section id="heiss">
+    <h2>Tschugalata<span class="dot">.</span></h2>
+    <p class="kicker"><span class="de">Heisse Schokolade / Hot Chocolate</span><span class="en">Hot Chocolate / Heisse Schokolade</span></p>
+    <div class="items">
+
+      <div class="item">
+        <div class="row"><span class="name">Hot Chocolate Milk</span><span class="dots"></span><span class="price">CHF 6.50</span></div>
+        <div class="desc"><span class="de">Maracaibo Criolait 38% · Vollmilch</span><span class="en">Milk couverture 38% · whole milk</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">Hot Chocolate Dark<span class="tag">vegan</span></span><span class="dots"></span><span class="price">CHF 6.50</span></div>
+        <div class="desc"><span class="de">Maracaibo Clasificado 65% · Hafermilch, vegan</span><span class="en">Dark couverture 65% · oat milk, vegan</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= COFFEE ================= -->
+  <section id="kaffee">
+    <h2>Caffè<span class="dot">.</span></h2>
+    <p class="kicker"><span class="de">Kaffee / Coffee</span><span class="en">Coffee / Kaffee</span></p>
+    <div class="items">
+
+      <div class="item">
+        <div class="row"><span class="name">Gondola Coffee</span><span class="dots"></span><span class="price">CHF 5.20</span></div>
+        <div class="desc"><span class="de">mit Milch +0.50</span><span class="en">with milk +0.50</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= WITH A SHOT ================= -->
+  <section id="schuss">
+    <h2><span class="de">Mit Schuss</span><span class="en">With a Shot</span><span class="dot">.</span></h2>
+    <p class="kicker"><span class="de">With a shot</span><span class="en">Mit Schuss</span></p>
+    <div class="items cols">
+
+      <div class="item">
+        <div class="row"><span class="name">Hot Chocolate · Coruba Rum</span><span class="dots"></span><span class="price">CHF 11.00</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">Hot Chocolate · Baileys</span><span class="dots"></span><span class="price">CHF 10.00</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name"><span class="de">Kaffee</span><span class="en">Coffee</span> · Baileys</span><span class="dots"></span><span class="price">CHF 9.50</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= COLD DRINKS ================= -->
+  <section id="kalt">
+    <h2>Freid<span class="dot">.</span></h2>
+    <p class="kicker"><span class="de">Kalte Getränke / Cold Drinks</span><span class="en">Cold Drinks / Kalte Getränke</span></p>
+    <div class="items cols">
+
+      <div class="item">
+        <div class="row"><span class="name"><span class="de">Water still / prickelnd</span><span class="en">Water still / sparkling</span></span><span class="dots"></span><span class="price">CHF 6.00</span></div>
+        <div class="desc">50 cl</div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">Coca Cola / Coca Cola Zero</span><span class="dots"></span><span class="price">CHF 6.00</span></div>
+        <div class="desc">50 cl</div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">Fanta / Zitron / Sprite</span><span class="dots"></span><span class="price">CHF 6.00</span></div>
+        <div class="desc">50 cl</div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">Rivella Rot / Rivella Blau</span><span class="dots"></span><span class="price">CHF 6.00</span></div>
+        <div class="desc">50 cl</div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">Möhl Shorley</span><span class="dots"></span><span class="price">CHF 6.00</span></div>
+        <div class="desc">50 cl</div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">Focus Immunity</span><span class="dots"></span><span class="price">CHF 6.00</span></div>
+        <div class="desc">50 cl</div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">El Tony Mate</span><span class="dots"></span><span class="price">CHF 6.50</span></div>
+        <div class="desc">33 cl</div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">Bitter Lemon / Tonic Water</span><span class="dots"></span><span class="price">CHF 5.00</span></div>
+        <div class="desc">20 cl</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= BEER ================= -->
+  <section id="bier">
+    <h2>Biera<span class="dot">.</span></h2>
+    <p class="kicker"><span class="de">Bier / Beer</span><span class="en">Beer / Bier</span></p>
+    <div class="items cols">
+
+      <div class="item">
+        <div class="row"><span class="name">Calanda Glatsch</span><span class="dots"></span><span class="price">CHF 8.00</span></div>
+        <div class="desc">40 cl</div>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="name">Calanda Senza</span><span class="dots"></span><span class="price">CHF 6.50</span></div>
+        <div class="desc"><span class="de">33 cl · alkoholfrei</span><span class="en">33 cl · alcohol-free</span></div>
+      </div>
+
+    </div>
+
+    <div class="note" style="margin-top:22px">
+      <p class="rm"><strong>Weekly Specials</strong></p>
+      <p class="small"><span class="de">Jede Woche ein neues Getränk · frag unser Team.</span><span class="en">A new drink every week · just ask our team.</span></p>
+    </div>
+  </section>
+
+  <!-- ================= ALLERGENS ================= -->
+  <section id="allergias">
+    <h2>Provegnientscha &amp; Allergias<span class="dot">.</span></h2>
+    <p class="kicker"><span class="de">Herkunft &amp; Allergene</span><span class="en">Origin &amp; allergens</span></p>
+    <div class="note">
+      <p class="rm">Nus duvrein suenter pusseivladad products locals.</p>
+      <p class="small"><span class="de">Wir verwenden nach Möglichkeit lokale Produkte. Bei Fragen zu Zutaten und Allergien sprich unser Team an.</span><span class="en">We use local products where possible. Ask our team about ingredients and allergens.</span></p>
+    </div>
+
+    <div class="buttons">
+      <a class="btn primary" href="https://wa.me/41783462995"><span class="de">Vorbestellen per WhatsApp</span><span class="en">Pre-order on WhatsApp</span></a>
+      <a class="btn ghost" href="../"><span class="de">Zur Startseite</span><span class="en">Back to home</span></a>
+    </div>
+  </section>
+
+</div>
+
+<footer>Crêpe Deck GmbH <span class="dot">●</span> Berghaus Nagens, Laax<br>
+<span class="de">Preisänderungen vorbehalten.</span><span class="en">Prices subject to change.</span></footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('.lang button');
+  function set(l){
+    root.lang=l;
+    btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.set===l ? 'true':'false');});
+    try{localStorage.setItem('cd-lang',l);}catch(e){}
+  }
+  var saved=null; try{saved=localStorage.getItem('cd-lang');}catch(e){}
+  var nav=(navigator.language||'de').toLowerCase();
+  set(saved || (nav.indexOf('de')===0 ? 'de' : 'en'));
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set);});});
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Menu",
+  "name":"Crêpe Deck Menü",
+  "inLanguage":"de-CH",
+  "url":"https://crepedeck.ch/menu/",
+  "hasMenuSection":[
+    {"@type":"MenuSection","name":"Dultsch / Süsse Crêpes","hasMenuItem":[
+      {"@type":"MenuItem","name":"citrona","description":"Butter, Zitrone & Zucker","offers":{"@type":"Offer","price":"9.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"canella","description":"Zimt & brauner Zucker","offers":{"@type":"Offer","price":"9.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"latg condensà","description":"Kondensmilch","offers":{"@type":"Offer","price":"12.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"tschugalata","description":"Crêpe mit geschmolzener Schokolade","offers":{"@type":"Offer","price":"12.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"caramella","description":"Gesalzenes Karamell","offers":{"@type":"Offer","price":"14.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"banana cun tschugalata","description":"Banane & Schokolade","offers":{"@type":"Offer","price":"16.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"puaunas cun tschugalata","description":"Himbeeren & weisse Schokolade","offers":{"@type":"Offer","price":"16.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"meila & canella","description":"Apfelmus, Zimt & Vanillesauce","offers":{"@type":"Offer","price":"16.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"bali","description":"Banane, weisse Schokolade, Kondensmilch & Kokosraspeln","offers":{"@type":"Offer","price":"18.00","priceCurrency":"CHF"}}
+    ]},
+    {"@type":"MenuSection","name":"Ensalau / Salzige Crêpes","hasMenuItem":[
+      {"@type":"MenuItem","name":"il Grischun","description":"Schinken & Käse","offers":{"@type":"Offer","price":"14.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"prau d’alp","description":"Honig, Ziegenkäse & Spinat","offers":{"@type":"Offer","price":"16.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"il Flum","description":"Lachs, Crème fraîche & Spinat","offers":{"@type":"Offer","price":"22.00","priceCurrency":"CHF"}}
+    ]},
+    {"@type":"MenuSection","name":"Tschugalata / Heisse Schokolade","hasMenuItem":[
+      {"@type":"MenuItem","name":"Hot Chocolate Milk","description":"Schweizer Premium-Couverture 38%, Vollmilch","offers":{"@type":"Offer","price":"6.50","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"Hot Chocolate Dark","description":"Dunkle Couverture 65%, Hafermilch, vegan","suitableForDiet":"https://schema.org/VeganDiet","offers":{"@type":"Offer","price":"6.50","priceCurrency":"CHF"}}
+    ]},
+    {"@type":"MenuSection","name":"Caffè / Kaffee","hasMenuItem":[
+      {"@type":"MenuItem","name":"Gondola Coffee","offers":{"@type":"Offer","price":"5.20","priceCurrency":"CHF"}}
+    ]},
+    {"@type":"MenuSection","name":"Mit Schuss","hasMenuItem":[
+      {"@type":"MenuItem","name":"Hot Chocolate · Coruba Rum","offers":{"@type":"Offer","price":"11.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"Hot Chocolate · Baileys","offers":{"@type":"Offer","price":"10.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"Kaffee · Baileys","offers":{"@type":"Offer","price":"9.50","priceCurrency":"CHF"}}
+    ]},
+    {"@type":"MenuSection","name":"Freid / Kalte Getränke","hasMenuItem":[
+      {"@type":"MenuItem","name":"Water still / prickelnd 50 cl","offers":{"@type":"Offer","price":"6.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"Coca Cola / Coca Cola Zero 50 cl","offers":{"@type":"Offer","price":"6.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"Fanta / Zitron / Sprite 50 cl","offers":{"@type":"Offer","price":"6.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"Rivella Rot / Rivella Blau 50 cl","offers":{"@type":"Offer","price":"6.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"Möhl Shorley 50 cl","offers":{"@type":"Offer","price":"6.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"Focus Immunity 50 cl","offers":{"@type":"Offer","price":"6.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"El Tony Mate 33 cl","offers":{"@type":"Offer","price":"6.50","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"Bitter Lemon / Tonic Water 20 cl","offers":{"@type":"Offer","price":"5.00","priceCurrency":"CHF"}}
+    ]},
+    {"@type":"MenuSection","name":"Biera / Bier","hasMenuItem":[
+      {"@type":"MenuItem","name":"Calanda Glatsch 40 cl","offers":{"@type":"Offer","price":"8.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"Calanda Senza 33 cl, alkoholfrei","offers":{"@type":"Offer","price":"6.50","priceCurrency":"CHF"}}
+    ]}
+  ]
+}
+</script>
+</body>
+</html>

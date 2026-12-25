@@ -72,6 +72,11 @@
     .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-items:start}
   }
 
+  .offmenu{background:#F7F3E9;color:var(--navy);border-radius:14px;padding:16px 18px;margin:18px 0 6px}
+  .offmenu .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .offmenu .badge{background:var(--red);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .offmenu p{margin:0 0 4px;font-weight:600}
+  .offmenu p.hint{color:#C4161F;font-weight:700;font-size:.92rem;margin-top:8px}
   .note{background:var(--navy-2);border-radius:14px;padding:16px 18px;margin:18px 0 0}
   .note p{margin:0 0 8px}
   .note p:last-child{margin-bottom:0}
@@ -120,6 +125,12 @@
   <h1><span class="de">Unser Menü</span><span class="en">Our menu</span></h1>
   <p class="sub"><span class="de">Frische Crêpes und geschmolzene heisse Schokolade. Terrasse beim Berghaus Nagens, Flims Laax.</span><span class="en">Fresh crêpes and melted hot chocolate. Terrace at Berghaus Nagens, Flims Laax.</span></p>
 
+  <div class="offmenu">
+    <div class="hd"><h2>Off Menu<span class="dot">.</span></h2><span class="badge"><span class="de">Nur hier</span><span class="en">Only here</span></span></div>
+    <p><span class="de">Wechselnde Specials, exklusiv bei uns.</span><span class="en">Changing specials, only at Crêpe Deck.</span></p>
+    <p class="hint"><span class="de">Frag unser Team oder schau an der Gondel.</span><span class="en">Ask our team or check the gondola.</span></p>
+  </div>
+
   <!-- ================= SWEET ================= -->
   <section id="suess">
     <h2>Dultsch<span class="dot">.</span></h2>
@@ -143,7 +154,7 @@
 
       <div class="item">
         <div class="row"><span class="name">tschugalata</span><span class="dots"></span><span class="price">CHF 12.00</span></div>
-        <div class="desc"><span class="de">Crêpe mit geschmolzener Schokolade</span><span class="en">Crêpe with melted chocolate</span></div>
+        <div class="desc"><span class="de">Crêpe mit geschmolzener Schokolade · Grand Cru</span><span class="en">Crêpe with melted chocolate · Grand Cru</span></div>
       </div>
 
       <div class="item">
@@ -157,7 +168,7 @@
       </div>
 
       <div class="item">
-        <div class="row"><span class="name">puaunas cun tschugalata</span><span class="dots"></span><span class="price">CHF 16.00</span></div>
+        <div class="row"><span class="name">puaunas cun tschugalata</span><span class="dots"></span><span class="price">CHF 17.00</span></div>
         <div class="desc"><span class="de">Himbeeren &amp; weisse Schokolade</span><span class="en">Raspberry &amp; white chocolate</span></div>
       </div>
 
@@ -186,7 +197,7 @@
       </div>
 
       <div class="item">
-        <div class="row"><span class="name">prau d’alp</span><span class="dots"></span><span class="price">CHF 16.00</span></div>
+        <div class="row"><span class="name">prau d’alp<span class="tag"><span class="de">vegetarisch</span><span class="en">vegetarian</span></span></span><span class="dots"></span><span class="price">CHF 16.00</span></div>
         <div class="desc"><span class="de">Honig, Ziegenkäse &amp; Spinat</span><span class="en">Honey, goat’s cheese &amp; spinach</span></div>
       </div>
 
@@ -195,31 +206,34 @@
         <div class="desc"><span class="de">Lachs, Crème fraîche &amp; Spinat</span><span class="en">Salmon, crème fraîche &amp; spinach</span></div>
       </div>
 
+      <div class="item">
+        <div class="row"><span class="name">il Tartuf</span><span class="dots"></span><span class="price">CHF 24.00</span></div>
+        <div class="desc"><span class="de">Schinken, Käse &amp; gehobelter schwarzer Trüffel</span><span class="en">Ham, cheese &amp; shaved black truffle</span></div>
+      </div>
+
     </div>
   </section>
 
   <!-- ================= EXTRAS ================= -->
   <section id="extras">
-    <h2><span class="de">Süsse Extras</span><span class="en">Sweet Extras</span><span class="dot">.</span></h2>
-    <p class="kicker"><span class="de">Sweet Extras</span><span class="en">Süsse Extras</span></p>
+    <h2>Extras<span class="dot">.</span></h2>
+    <p class="kicker"><span class="de">Zu jedem Crêpe</span><span class="en">For any crêpe</span></p>
     <div class="items cols">
-
-      <div class="item">
-        <div class="row"><span class="name"><span class="de">Rahm</span><span class="en">Cream</span></span><span class="dots"></span><span class="price">+2.00</span></div>
-      </div>
-
-      <div class="item">
-        <div class="row"><span class="name"><span class="de">Streusel</span><span class="en">Sprinkles</span></span><span class="dots"></span><span class="price">+1.00</span></div>
-      </div>
-
-      <div class="item">
-        <div class="row"><span class="name">Smarties</span><span class="dots"></span><span class="price">+1.00</span></div>
-      </div>
-
       <div class="item">
         <div class="row"><span class="name"><span class="de">Extra Schokolade</span><span class="en">Extra chocolate</span></span><span class="dots"></span><span class="price">+3.00</span></div>
       </div>
-
+      <div class="item">
+        <div class="row"><span class="name"><span class="de">Rahm</span><span class="en">Cream</span></span><span class="dots"></span><span class="price">+2.00</span></div>
+      </div>
+      <div class="item">
+        <div class="row"><span class="name"><span class="de">Streusel</span><span class="en">Sprinkles</span></span><span class="dots"></span><span class="price">+1.00</span></div>
+      </div>
+      <div class="item">
+        <div class="row"><span class="name">Smarties</span><span class="dots"></span><span class="price">+1.00</span></div>
+      </div>
+      <div class="item">
+        <div class="row"><span class="name"><span class="de">Trüffel gehobelt 1 g</span><span class="en">Shaved truffle 1 g</span></span><span class="dots"></span><span class="price">+7.00</span></div>
+      </div>
     </div>
   </section>
 
@@ -234,6 +248,8 @@
       <p class="small"><span class="de">Milch-Couverture · Edelkakao aus Venezuela, Vanille aus Madagaskar</span><span class="en">Milk couverture · fine cocoa from Venezuela, Madagascar vanilla</span></p>
       <p><strong>Opus Blanc 35%</strong></p>
       <p class="small"><span class="de">Weisse Couverture · Schweizer Bergmilch</span><span class="en">White couverture · Swiss mountain milk</span></p>
+      <p><strong>Maracaibo Clasificado 65%</strong></p>
+      <p class="small"><span class="de">Dunkle Couverture · 53% Kakaokerne aus Venezuela · kann Spuren von Milch enthalten</span><span class="en">Dark couverture · 53% cocoa beans from Venezuela · may contain traces of milk</span></p>
     </div>
   </section>
 
@@ -263,8 +279,8 @@
     <div class="items">
 
       <div class="item">
-        <div class="row"><span class="name">Gondola Coffee</span><span class="dots"></span><span class="price">CHF 5.20</span></div>
-        <div class="desc"><span class="de">mit Milch +0.50</span><span class="en">with milk +0.50</span></div>
+        <div class="row"><span class="name">Gondola Coffee</span><span class="dots"></span><span class="price">CHF 5.50</span></div>
+        <div class="desc"><span class="de">mit oder ohne Milch</span><span class="en">with or without milk</span></div>
       </div>
 
     </div>
@@ -357,11 +373,6 @@
       </div>
 
     </div>
-
-    <div class="note" style="margin-top:22px">
-      <p class="rm"><strong>Weekly Specials</strong></p>
-      <p class="small"><span class="de">Jede Woche ein neues Getränk · frag unser Team.</span><span class="en">A new drink every week · just ask our team.</span></p>
-    </div>
   </section>
 
   <!-- ================= ALLERGENS ================= -->
@@ -414,21 +425,22 @@
       {"@type":"MenuItem","name":"tschugalata","description":"Crêpe mit geschmolzener Schokolade","offers":{"@type":"Offer","price":"12.00","priceCurrency":"CHF"}},
       {"@type":"MenuItem","name":"caramella","description":"Gesalzenes Karamell","offers":{"@type":"Offer","price":"14.00","priceCurrency":"CHF"}},
       {"@type":"MenuItem","name":"banana cun tschugalata","description":"Banane & Schokolade","offers":{"@type":"Offer","price":"16.00","priceCurrency":"CHF"}},
-      {"@type":"MenuItem","name":"puaunas cun tschugalata","description":"Himbeeren & weisse Schokolade","offers":{"@type":"Offer","price":"16.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"puaunas cun tschugalata","description":"Himbeeren & weisse Schokolade","offers":{"@type":"Offer","price":"17.00","priceCurrency":"CHF"}},
       {"@type":"MenuItem","name":"meila & canella","description":"Apfelmus, Zimt & Vanillesauce","offers":{"@type":"Offer","price":"16.00","priceCurrency":"CHF"}},
       {"@type":"MenuItem","name":"bali","description":"Banane, weisse Schokolade, Kondensmilch & Kokosraspeln","offers":{"@type":"Offer","price":"18.00","priceCurrency":"CHF"}}
     ]},
     {"@type":"MenuSection","name":"Ensalau / Salzige Crêpes","hasMenuItem":[
       {"@type":"MenuItem","name":"il Grischun","description":"Schinken & Käse","offers":{"@type":"Offer","price":"14.00","priceCurrency":"CHF"}},
-      {"@type":"MenuItem","name":"prau d’alp","description":"Honig, Ziegenkäse & Spinat","offers":{"@type":"Offer","price":"16.00","priceCurrency":"CHF"}},
-      {"@type":"MenuItem","name":"il Flum","description":"Lachs, Crème fraîche & Spinat","offers":{"@type":"Offer","price":"22.00","priceCurrency":"CHF"}}
+      {"@type":"MenuItem","name":"prau d’alp","description":"Honig, Ziegenkäse & Spinat","suitableForDiet":"https://schema.org/VegetarianDiet","offers":{"@type":"Offer","price":"16.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"il Flum","description":"Lachs, Crème fraîche & Spinat","offers":{"@type":"Offer","price":"22.00","priceCurrency":"CHF"}},
+      {"@type":"MenuItem","name":"il Tartuf","description":"Schinken, Käse & gehobelter schwarzer Trüffel","offers":{"@type":"Offer","price":"24.00","priceCurrency":"CHF"}}
     ]},
     {"@type":"MenuSection","name":"Tschugalata / Heisse Schokolade","hasMenuItem":[
       {"@type":"MenuItem","name":"Hot Chocolate Milk","description":"Schweizer Premium-Couverture 38%, Vollmilch","offers":{"@type":"Offer","price":"6.50","priceCurrency":"CHF"}},
       {"@type":"MenuItem","name":"Hot Chocolate Dark","description":"Dunkle Couverture 65%, Hafermilch, vegan","suitableForDiet":"https://schema.org/VeganDiet","offers":{"@type":"Offer","price":"6.50","priceCurrency":"CHF"}}
     ]},
     {"@type":"MenuSection","name":"Caffè / Kaffee","hasMenuItem":[
-      {"@type":"MenuItem","name":"Gondola Coffee","offers":{"@type":"Offer","price":"5.20","priceCurrency":"CHF"}}
+      {"@type":"MenuItem","name":"Gondola Coffee","description":"mit oder ohne Milch","offers":{"@type":"Offer","price":"5.50","priceCurrency":"CHF"}}
     ]},
     {"@type":"MenuSection","name":"Mit Schuss","hasMenuItem":[
       {"@type":"MenuItem","name":"Hot Chocolate · Coruba Rum","offers":{"@type":"Offer","price":"11.00","priceCurrency":"CHF"}},
